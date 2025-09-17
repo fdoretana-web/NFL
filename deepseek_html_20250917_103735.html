@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicciones NFL - Semana 3 2025-2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f0f0;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #013369;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #D50A0A;
+            padding-bottom: 10px;
+        }
+        .week-info {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #666;
+        }
+        .user-info {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .game-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #013369;
+        }
+        .vs {
+            margin: 0 10px;
+            color: #777;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .option {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option:hover {
+            background-color: #e9e9e9;
+        }
+        .option.selected {
+            background-color: #013369;
+            color: white;
+            border-color: #013369;
+        }
+        .home-option {
+            background-color: #e6f0ff;
+        }
+        .away-option {
+            background-color: #ffe6e6;
+        }
+        .submit-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto 10px;
+            padding: 12px;
+            background-color: #013369;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #002244;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        .modal h2 {
+            color: #013369;
+            margin-top: 0;
+        }
+        .close-btn {
+            background-color: #013369;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Predicciones NFL - Semana 3</h1>
+        <div class="week-info">Temporada 2025-2026 | Del 17 al 23 de septiembre de 2025</div>
+        
+        <form id="prediction-form">
+            <div class="user-info">
+                <h3>Tus datos</h3>
+                <div class="form-group">
+                    <label for="name">Nombre:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+
+            <!-- Juegos de la semana 3 -->
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Miami</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Buffalo</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Green Bay</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Cleveland</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Indianapolis</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Tennessee</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Cincinnati</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Minnesota</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Pittsburgh</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">New England</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Los Angeles</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Philadelphia</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">New York</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Tampa Bay</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Las Vegas</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Washington</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Atlanta</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Carolina</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Houston</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Jacksonville</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Denver</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Los Angeles</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">New Orleans</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Seattle</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Dallas</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Chicago</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Arizona</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">San Francisco</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Kansas City</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">New York</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <span class="team-home">Detroit</span>
+                    <span class="vs">@</span>
+                    <span class="team-away">Baltimore</span>
+                </div>
+                <div class="options-grid">
+                    <div class="option home-option" data-value="home-1-5">Casa gana por 1-5 pts</div>
+                    <div class="option home-option" data-value="home-6-10">Casa gana por 6-10 pts</div>
+                    <div class="option home-option" data-value="home-10plus">Casa gana por >10 pts</div>
+                    <div class="option away-option" data-value="away-1-5">Visita gana por 1-5 pts</div>
+                    <div class="option away-option" data-value="away-6-10">Visita gana por 6-10 pts</div>
+                    <div class="option away-option" data-value="away-10plus">Visita gana por >10 pts</div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Enviar Predicciones</button>
+        </form>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <h2>¡Predicciones Enviadas!</h2>
+            <p>Se ha enviado un correo con tus predicciones a fdoretana@yahoo.com</p>
+            <p>Revisa tu bandeja de entrada (y spam) para confirmar.</p>
+            <button class="close-btn">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Seleccionar opciones al hacer clic
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Deseleccionar otras opciones en el mismo juego
+                    const parentCard = this.closest('.game-card');
+                    const otherOptions = parentCard.querySelectorAll('.option');
+                    otherOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Seleccionar esta opción
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Manejar el envío del formulario
+            const form = document.getElementById('prediction-form');
+            const modal = document.getElementById('success-modal');
+            const closeBtn = document.querySelector('.close-btn');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Verificar que todos los juegos tengan una selección
+                const gameCards = document.querySelectorAll('.game-card');
+                let allSelected = true;
+                
+                gameCards.forEach((card, index) => {
+                    const selectedOption = card.querySelector('.option.selected');
+                    if (!selectedOption) {
+                        allSelected = false;
+                        card.style.borderColor = 'red';
+                    } else {
+                        card.style.borderColor = '#ddd';
+                    }
+                });
+                
+                // Validar datos de usuario
+                const userName = document.getElementById('name').value;
+                const userEmail = document.getElementById('email').value;
+                
+                if (!userName || !userEmail) {
+                    alert('Por favor, completa tu nombre y correo electrónico.');
+                    return;
+                }
+                
+                if (!allSelected) {
+                    alert('Por favor, selecciona una opción para cada partido.');
+                    return;
+                }
+                
+                // Recopilar datos del formulario
+                const predictions = [];
+                gameCards.forEach((card, index) => {
+                    const teams = card.querySelector('.game-header').textContent.trim();
+                    const selectedOption = card.querySelector('.option.selected');
+                    predictions.push({
+                        game: teams,
+                        prediction: selectedOption.textContent
+                    });
+                });
+                
+                // Enviar por email (usando FormSubmit)
+                this.action = "https://formsubmit.co/fdoretana@yahoo.com";
+                this.method = "POST";
+                
+                // Agregar campos ocultos con los datos
+                const predictionsInput = document.createElement('input');
+                predictionsInput.type = 'hidden';
+                predictionsInput.name = 'Predicciones NFL';
+                predictionsInput.value = JSON.stringify({
+                    nombre: userName,
+                    email: userEmail,
+                    predicciones: predictions
+                }, null, 2);
+                this.appendChild(predictionsInput);
+                
+                // Cambiar el subject del correo
+                const subjectInput = document.createElement('input');
+                subjectInput.type = 'hidden';
+                subjectInput.name = '_subject';
+                subjectInput.value = `Predicciones NFL - ${userName}`;
+                this.appendChild(subjectInput);
+                
+                // Mostrar mensaje de confirmación
+                modal.style.display = 'flex';
+                
+                // Enviar formulario
+                this.submit();
+            });
+            
+            // Cerrar modal
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
